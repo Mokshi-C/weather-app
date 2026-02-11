@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+</head>
+<body>
+    <h1>Weather Information</h1>
+
+    <form id="weatherForm">
+        <input type="text" id="location" placeholder="Enter city name" required>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        document.getElementById("weatherForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const location = document.getElementById("location").value;
+
+            const response = await fetch(`/weather?location=${location}`);
+            const data = await response.json();
+
+            const resultDiv = document.getElementById("result");
+
+            if (data.error) {
+                resultDiv.innerHTML = `<p style="color:red">${data.error}</p>`;
+            } else {
+                resultDiv.innerHTML = `
+                    <p><strong>City:</strong> ${data.city}</p>
+                    <p><strong>Temperature:</strong> ${data.temperature}</p>
+                    <p><strong>Description:</strong> ${data.description}</p>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
